@@ -3,181 +3,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#B15C3C">
+<meta name="theme-color" content="#F2EFE8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="קליניקה">
 <title>קליניקה — מעקב מטופלים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700;800&family=Frank+Ruhl+Libre:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --brand:#B15C3C; --brand-d:#8F4526; --brand-dd:#3E2A20;
-  --brand-l:#F6E7DD; --brand-ll:#FBF3ED;
-  --sand:#C0885A; --sand-l:#FAF1E8;
-  --rose:#A85748; --rose-l:#F8ECE6;
-  --gold:#AD843A; --gold-l:#FAF4E6;
-  --ink:#2A1D15; --ink-2:#6E5A4C; --ink-3:#A2917F;
-  --line:#EBE1D8; --line-2:#F4EDE6;
-  --paper:#FFFFFF; --bg:#F8F3ED;
-  --r-s:10px; --r:14px; --r-l:20px; --r-xl:26px;
-  --sh-s:0 1px 2px rgba(58,38,25,.05),0 1px 3px rgba(58,38,25,.04);
-  --sh:0 2px 4px rgba(58,38,25,.04),0 4px 16px rgba(58,38,25,.07);
-  --sh-m:0 4px 8px rgba(58,38,25,.06),0 12px 32px rgba(58,38,25,.10);
-  --sh-l:0 12px 24px rgba(58,38,25,.09),0 32px 64px rgba(58,38,25,.16);
+  --brand:#4F6B55; --brand-d:#3E5A44; --brand-dd:#24352A;
+  --brand-l:#E3EBE3; --brand-ll:#EEF3EE;
+  --sand:#7C5A33; --sand-l:#F1E6D8;
+  --rose:#8A4A22; --rose-l:#F6E3D6; --rose-m:#C0703C;
+  --gold:#7C5A33; --gold-l:#F4ECDD;
+  --violet:#4F4A72; --violet-l:#E8E6F0;
+  --ink:#1F2A22; --ink-2:#56635A; --ink-3:#636F66;
+  --line:#E4E0D6; --line-2:#F0ECE4;
+  --paper:#FFFFFF; --bg:#F2EFE8;
+  --r-s:12px; --r:16px; --r-l:20px; --r-xl:24px;
+  --sh-s:0 1px 2px rgba(31,42,34,.04);
+  --sh:0 2px 6px rgba(31,42,34,.05),0 6px 18px rgba(31,42,34,.06);
+  --sh-m:0 6px 20px rgba(31,42,34,.10);
+  --sh-l:0 12px 28px rgba(31,42,34,.12),0 30px 60px rgba(31,42,34,.14);
   --ease:cubic-bezier(.4,0,.2,1);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{
-  font-family:'Assistant',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-family:'Heebo',system-ui,-apple-system,'Segoe UI',sans-serif;
   direction:rtl;background:var(--bg);color:var(--ink);
-  font-size:15.5px;line-height:1.65;font-weight:400;
+  font-size:15px;line-height:1.6;font-weight:400;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
 }
-h1,h2,h3,.serif{font-family:'Frank Ruhl Libre','Assistant',serif;font-weight:700;letter-spacing:-.01em}
+h1,h2,h3,.serif{font-family:'Heebo',sans-serif;font-weight:800;letter-spacing:-.01em}
 button,input,textarea,select{font-family:inherit}
-::selection{background:var(--brand-l);color:var(--brand-d)}
+::selection{background:var(--brand-l);color:var(--brand-dd)}
 
-svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
 
 /* ═══ LAYOUT ═══ */
 .app{display:flex;min-height:100vh}
 
-/* ═══ SIDEBAR ═══ */
-.sb{
-  width:282px;flex-shrink:0;background:var(--brand-dd);
-  display:flex;flex-direction:column;
-  position:sticky;top:0;height:100vh;overflow:hidden;
-}
-.sb-brand{
-  padding:24px 20px 20px;display:flex;align-items:center;gap:12px;
-  cursor:pointer;border-bottom:1px solid rgba(255,255,255,.07);
-}
+/* ═══ SIDEBAR (desktop) ═══ */
+.sb{width:282px;flex-shrink:0;background:var(--brand-dd);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:hidden}
+.sb-brand{padding:24px 20px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.07)}
 .sb-mark{width:42px;height:42px;flex-shrink:0}
-.sb-brand-txt .n{font-family:'Frank Ruhl Libre',serif;font-size:18px;font-weight:700;color:#fff;line-height:1.2}
-.sb-brand-txt .s{font-size:11.5px;color:rgba(255,255,255,.42);font-weight:500;letter-spacing:.02em}
-
+.sb-brand-txt .n{font-size:18px;font-weight:800;color:#fff;line-height:1.2}
+.sb-brand-txt .s{font-size:11.5px;color:rgba(255,255,255,.55);font-weight:500}
 .sb-nav{padding:14px 12px;display:flex;flex-direction:column;gap:3px;border-bottom:1px solid rgba(255,255,255,.07)}
-.sb-item{
-  display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:var(--r-s);
-  cursor:pointer;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.55);
-  background:none;border:none;width:100%;text-align:right;transition:all .18s var(--ease);
-}
-.sb-item svg.i{font-size:18px;stroke-width:1.9}
-.sb-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.92)}
-.sb-item.on{background:var(--brand);color:#fff;box-shadow:0 2px 12px rgba(177,92,60,.42)}
-
+.sb-item{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:var(--r-s);cursor:pointer;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.66);background:none;border:none;width:100%;text-align:right;transition:all .18s var(--ease)}
+.sb-item svg.i{font-size:18px}
+.sb-item:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-item.on{background:var(--brand);color:#fff}
 .sb-mid{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;min-height:0}
 .sb-mid::-webkit-scrollbar{width:3px}
 .sb-mid::-webkit-scrollbar-thumb{background:rgba(255,255,255,.13);border-radius:99px}
-.sb-lbl{font-size:10.5px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.1em;padding:4px 8px 9px}
-
+.sb-lbl{font-size:11px;font-weight:700;color:rgba(255,255,255,.45);letter-spacing:.06em;padding:4px 8px 9px}
 .sb-search{position:relative;margin-bottom:10px}
-.sb-search svg.i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:15px;color:rgba(255,255,255,.32)}
-.sb-search input{
-  width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
-  color:#fff;padding:9px 34px 9px 12px;border-radius:var(--r-s);font-size:13.5px;
-  direction:rtl;transition:all .18s;
-}
-.sb-search input::placeholder{color:rgba(255,255,255,.3)}
-.sb-search input:focus{outline:none;border-color:var(--brand);background:rgba(255,255,255,.1)}
-
+.sb-search svg.i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:15px;color:rgba(255,255,255,.4)}
+.sb-search input{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#fff;padding:9px 34px 9px 12px;border-radius:var(--r-s);font-size:13.5px;direction:rtl}
+.sb-search input::placeholder{color:rgba(255,255,255,.4)}
+.sb-search input:focus{outline:none;border-color:#A9C7AF}
 .sb-pt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-s);cursor:pointer;transition:background .15s;margin-bottom:2px}
 .sb-pt:hover{background:rgba(255,255,255,.07)}
-.sb-pt.on{background:rgba(177,92,60,.34)}
-.sb-pt .nm{font-size:14px;font-weight:600;color:rgba(255,255,255,.72);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-pt.on{background:rgba(255,255,255,.12)}
+.sb-pt .nm{font-size:14px;font-weight:600;color:rgba(255,255,255,.8);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sb-pt.on .nm{color:#fff}
-.sb-pt .ct{font-size:11px;color:rgba(255,255,255,.3);font-weight:600;font-variant-numeric:tabular-nums}
-
+.sb-pt .ct{font-size:11px;color:rgba(255,255,255,.45);font-weight:600;font-variant-numeric:tabular-nums}
 .sb-foot{padding:14px 12px;border-top:1px solid rgba(255,255,255,.07)}
-.sb-cta{
-  width:100%;background:var(--brand);color:#fff;border:none;padding:12px;
-  border-radius:var(--r-s);font-weight:700;font-size:14.5px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s var(--ease);
-}
+.sb-cta{width:100%;background:var(--brand);color:#fff;border:none;padding:12px;border-radius:var(--r-s);font-weight:700;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s var(--ease)}
 .sb-cta svg.i{font-size:17px}
-.sb-cta:hover{background:#C46B48;transform:translateY(-1px);box-shadow:0 6px 20px rgba(177,92,60,.42)}
+.sb-cta:hover{background:var(--brand-d)}
 
 /* ═══ AVATAR ═══ */
-.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;letter-spacing:.01em;font-family:'Assistant',sans-serif}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .av-xs{width:30px;height:30px;font-size:11.5px}
-.av-s{width:38px;height:38px;font-size:13.5px}
-.av-m{width:48px;height:48px;font-size:17px}
-.av-l{width:66px;height:66px;font-size:24px;border-radius:22px}
+.av-s{width:36px;height:36px;font-size:13px}
+.av-m{width:44px;height:44px;font-size:15px}
+.av-l{width:60px;height:60px;font-size:20px;font-weight:800}
 
 /* ═══ MAIN ═══ */
 .main{flex:1;overflow-y:auto;min-width:0;padding:38px 42px 60px}
-.wrap{max-width:1180px;margin:0 auto}
+.wrap{max-width:1100px;margin:0 auto}
 .hidden{display:none!important}
 .view{animation:up .3s var(--ease)}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-.ph{margin-bottom:28px}
-.ph-t{font-size:29px;font-weight:800;color:var(--ink);line-height:1.25}
-.ph-s{font-size:15px;color:var(--ink-2);margin-top:5px;font-weight:500}
+.ph{margin-bottom:18px;display:flex;flex-direction:column}
+.ph-row{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.ph-t{font-size:28px;font-weight:800;color:var(--ink);line-height:1.2;letter-spacing:-.01em}
+.ph-s{font-size:14.5px;color:var(--ink-2);font-weight:500}
 
-/* ═══ STATS ═══ */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
-.st{background:var(--paper);border-radius:var(--r-l);padding:22px 24px;border:1px solid var(--line);box-shadow:var(--sh-s);position:relative;overflow:hidden;transition:all .25s var(--ease)}
-.st:hover{box-shadow:var(--sh);transform:translateY(-2px)}
-.st-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:16px}
-.st-l{font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;margin-bottom:5px}
-.st-v{font-size:31px;font-weight:800;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums;font-family:'Frank Ruhl Libre',serif}
-.st-s{font-size:13px;color:var(--ink-2);margin-top:7px;font-weight:500}
+/* ═══ HOME ═══ */
+.hero{background:var(--brand);color:#fff;border-radius:var(--r-xl);padding:18px 20px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:12px}
+.hero-l{font-size:13px;font-weight:500;color:#DCE6DD}
+.hero-v{font-size:36px;font-weight:800;line-height:1.1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.hero-s{font-size:13.5px;color:#DCE6DD;margin-top:2px}
+.hbars{display:flex;align-items:flex-end;gap:5px;height:64px;direction:ltr;flex-shrink:0}
+.hbars i{display:block;width:10px;border-radius:4px 4px 0 0;background:rgba(255,255,255,.3);min-height:4px}
+.hbars i.cur{background:var(--bg)}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.qa button{background:var(--paper);border:none;border-radius:18px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:box-shadow .18s var(--ease)}
+.qa button:hover{box-shadow:var(--sh)}
+.qa-ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.urow{background:var(--paper);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.urow-dot{width:10px;height:10px;border-radius:5px;background:var(--rose-m);flex-shrink:0}
+.urow-t{font-weight:700;font-size:14.5px}
+.urow-s{font-size:13px;color:var(--ink-2)}
+.lnk{background:none;border:none;color:var(--brand-d);font-size:14px;font-weight:700;cursor:pointer;padding:10px 4px;white-space:nowrap}
+.lnk:hover{color:var(--brand-dd)}
+
+/* ═══ STATS (desktop patient head) ═══ */
+.st-v{font-variant-numeric:tabular-nums}
 
 /* ═══ SECTION ═══ */
-.sec{margin-bottom:30px}
-.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:12px}
-.sec-t{font-size:19px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px}
-.sec-t svg.i{font-size:19px;color:var(--brand);stroke-width:1.9}
-
-.btn-g{display:inline-flex;align-items:center;gap:6px;background:var(--brand-l);color:var(--brand-d);border:none;padding:9px 15px;border-radius:var(--r-s);font-size:13.5px;font-weight:700;cursor:pointer;transition:all .18s var(--ease);white-space:nowrap}
+.sec{margin-bottom:26px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+.sec-t{font-size:18px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+.sec-t svg.i{display:none}
+.sec-x{font-size:13.5px;color:var(--ink-2);font-weight:500}
+.btn-g{display:inline-flex;align-items:center;gap:6px;background:var(--brand-l);color:var(--brand-dd);border:none;padding:9px 14px;border-radius:var(--r-s);font-size:13.5px;font-weight:700;cursor:pointer;transition:all .18s var(--ease);white-space:nowrap;min-height:40px}
 .btn-g svg.i{font-size:15px}
 .btn-g:hover{background:var(--brand);color:#fff}
-.btn-g.sand{background:var(--sand-l);color:var(--sand)}
-.btn-g.sand:hover{background:var(--sand);color:#fff}
-.btn-g.sm{padding:6px 12px;font-size:12.5px}
+.btn-g.sand{background:transparent;border:1.5px dashed #A9B5AB;color:var(--brand-d)}
+.btn-g.sand:hover{background:var(--brand-l);color:var(--brand-dd)}
+.btn-g.sm{padding:6px 12px;font-size:12.5px;min-height:34px}
 
 /* ═══ PATIENT CARDS ═══ */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
-.pcard{background:var(--paper);border-radius:var(--r-l);border:1px solid var(--line);box-shadow:var(--sh-s);padding:20px;cursor:pointer;transition:all .25s var(--ease)}
-.pcard:hover{transform:translateY(-4px);box-shadow:var(--sh-m);border-color:var(--brand)}
-.pcard-h{display:flex;align-items:center;gap:13px;margin-bottom:16px}
-.pcard-n{font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.3}
-.pcard-m{font-size:13px;color:var(--ink-3);font-weight:500;margin-top:2px}
-.pcard-s{display:flex;gap:9px}
-.pms{flex:1;background:var(--bg);border-radius:11px;padding:11px 8px;text-align:center}
-.pms .v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-.pms .l{font-size:10.5px;color:var(--ink-3);font-weight:600;margin-top:3px;letter-spacing:.02em}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pcard{background:var(--paper);border-radius:18px;border:none;padding:14px;cursor:pointer;transition:box-shadow .2s var(--ease);text-align:right;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;width:100%}
+.pcard:hover{box-shadow:var(--sh)}
+.pcard-h{display:flex;align-items:center;gap:8px;min-width:0}
+.pcard-n{font-size:15px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard-m{font-size:12.5px;color:var(--ink-2)}
+.pcard-due{font-size:12px;font-weight:700;color:var(--rose);display:flex;align-items:center;gap:6px}
+.pcard-due::before{content:'';width:8px;height:8px;border-radius:4px;background:var(--rose-m)}
 
 /* ═══ PATIENT DETAIL ═══ */
-.phead{background:var(--paper);border-radius:var(--r-l);padding:26px;margin-bottom:20px;border:1px solid var(--line);box-shadow:var(--sh-s)}
-.phead-t{display:flex;align-items:flex-start;gap:17px;margin-bottom:22px}
-.phead-n{font-size:26px;font-weight:800;color:var(--ink);line-height:1.2}
-.phead-m{font-size:14.5px;color:var(--ink-2);margin-top:4px;font-weight:500}
-.ibtn{width:40px;height:40px;background:var(--bg);border:1px solid var(--line);border-radius:11px;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .18s var(--ease);color:var(--ink-2)}
-.ibtn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-ll)}
-.phead-s{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pst{background:var(--bg);border-radius:13px;padding:15px 12px;text-align:center}
-.pst .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1;font-family:'Frank Ruhl Libre',serif}
-.pst .l{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:4px}
-
-.igrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:26px}
-.ichip{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:15px 17px;box-shadow:var(--sh-s)}
-.ichip.full{grid-column:1/-1}
-.ichip .l{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:.03em;margin-bottom:5px;display:flex;align-items:center;gap:6px}
-.ichip .l svg.i{font-size:13px}
-.ichip .v{font-size:15.5px;font-weight:600;color:var(--ink)}
+.phead{margin-bottom:14px}
+.phead-bar{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.phead-t{display:flex;align-items:center;gap:14px}
+.phead-n{font-size:24px;font-weight:800;color:var(--ink);line-height:1.2}
+.phead-m{font-size:14px;color:var(--ink-2);margin-top:2px}
+.ibtn{width:44px;height:44px;background:var(--paper);border:none;border-radius:14px;cursor:pointer;font-size:19px;display:flex;align-items:center;justify-content:center;transition:all .18s var(--ease);color:var(--brand-d);flex-shrink:0}
+.ibtn:hover{background:var(--brand-l)}
+.igrid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+.ichip{background:var(--paper);border-radius:18px;padding:12px 14px}
+.ichip .l{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.ichip .l svg.i{display:none}
+.ichip .v{font-size:14.5px;color:#3A453D}
 
 /* ═══ METRICS ═══ */
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.mchart{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);padding:18px 18px 14px;box-shadow:var(--sh-s)}
-.mchart-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:10px}
-.mchart-t{font-size:13px;font-weight:700;color:var(--ink-2)}
-.mchart-v{font-size:30px;font-weight:800;color:var(--brand);line-height:1.1;font-variant-numeric:tabular-nums;font-family:'Frank Ruhl Libre',serif}
-.mchart-d{font-size:12.5px;color:var(--ink-2);font-weight:600;text-align:left}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.mchart{background:var(--paper);border-radius:22px;padding:16px 16px 12px}
+.mchart-h{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.mchart-t{font-size:15px;font-weight:800;color:var(--ink)}
+.mchart-v{font-size:28px;font-weight:800;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.mchart-d{font-size:12.5px;color:var(--brand-dd);font-weight:700;background:var(--brand-l);border-radius:99px;padding:3px 10px;white-space:nowrap}
 .mchart svg:not(.i){width:100%;height:auto;display:block;direction:ltr;overflow:visible}
 .mchart svg:not(.i) .hit{cursor:pointer}
 .mchart-cap{font-size:12.5px;color:var(--ink-2);text-align:center;min-height:20px;margin-top:4px;font-weight:600}
@@ -189,198 +173,222 @@ svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:1.75;strok
 .mpt button:hover{background:var(--rose-l);color:var(--rose)}
 
 /* ═══ TREATMENT CARDS ═══ */
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.tcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;box-shadow:var(--sh-s);transition:all .25s var(--ease)}
-.tcard:hover{transform:translateY(-3px);box-shadow:var(--sh-m)}
-.tcard-h{background:linear-gradient(135deg,var(--brand-d),var(--brand));padding:15px 19px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.tcard-num{font-size:12.5px;font-weight:600;opacity:.72;letter-spacing:.02em}
-.tcard-date{font-size:16px;font-weight:700;margin-top:1px;font-family:'Frank Ruhl Libre',serif}
-.tcard-amt{background:rgba(255,255,255,.18);padding:5px 12px;border-radius:99px;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tcard-b{padding:17px 19px}
-.tf{margin-bottom:14px}
-.tf:last-of-type{margin-bottom:0}
-.tf-l{font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:.03em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
-.tf-l svg.i{font-size:13px;color:var(--brand)}
-.tf-v{font-size:14.5px;color:var(--ink);background:var(--bg);padding:11px 13px;border-radius:var(--r-s);white-space:pre-wrap;line-height:1.6;border-right:2px solid var(--brand-l)}
-.tacts{display:flex;gap:8px;margin-top:15px;padding-top:15px;border-top:1px solid var(--line-2)}
-.bact{flex:1;border:none;border-radius:9px;padding:9px;cursor:pointer;font-size:13.5px;font-weight:700;transition:all .18s var(--ease);display:flex;align-items:center;justify-content:center;gap:6px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.tcard{background:var(--paper);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.tc-top{display:flex;align-items:center;gap:10px}
+.tc-num{font-size:12px;color:var(--ink-2);font-weight:600}
+.tc-date{font-size:15.5px;font-weight:800;line-height:1.2}
+.tc-amt{margin-right:auto;font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pill.ok{background:var(--brand-l);color:var(--brand-dd)}
+.pill.due{background:var(--rose-l);color:var(--rose)}
+.tc-meta{font-size:13px;color:var(--ink-2)}
+.tf-l{font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:1px}
+.tf-v{font-size:14px;color:#3A453D;white-space:pre-wrap;line-height:1.55}
+.tc-none{font-size:13.5px;color:var(--ink-3)}
+.tacts{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line-2)}
+.bact{flex:1;border:none;border-radius:10px;padding:8px;min-height:38px;cursor:pointer;font-size:13.5px;font-weight:700;transition:all .18s var(--ease);display:flex;align-items:center;justify-content:center;gap:6px}
 .bact svg.i{font-size:14px}
-.bact.e{background:var(--brand-l);color:var(--brand-d)}
-.bact.e:hover{background:var(--brand);color:#fff}
-.bact.d{background:var(--rose-l);color:var(--rose)}
-.bact.d:hover{background:var(--rose);color:#fff}
+.bact.e{background:var(--bg);color:var(--brand-d)}
+.bact.e:hover{background:var(--brand-l)}
+.bact.d{background:var(--bg);color:var(--rose)}
+.bact.d:hover{background:var(--rose-l)}
 
-/* ═══ INCOME ═══ */
-.ihero{background:linear-gradient(135deg,var(--brand-dd) 0%,var(--brand-d) 55%,var(--brand) 100%);border-radius:var(--r-xl);padding:32px 34px;margin-bottom:24px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--sh-m);position:relative;overflow:hidden}
-.ihero::after{content:'';position:absolute;left:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05)}
-.ihero-l{font-size:13.5px;opacity:.72;font-weight:500;letter-spacing:.02em}
-.ihero-v{font-size:46px;font-weight:800;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums;font-family:'Frank Ruhl Libre',serif}
-.ihero-s{font-size:13.5px;opacity:.64;margin-top:6px;font-weight:500}
-.ihero-ic{font-size:52px;opacity:.18;position:relative;z-index:1}
+/* ═══ INCOME / REPORT HERO ═══ */
+.ihero{background:var(--brand);border-radius:var(--r-xl);padding:18px 20px;margin-bottom:14px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ihero-l{font-size:13px;color:#DCE6DD;font-weight:500}
+.ihero-v{font-size:40px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ihero-s{font-size:13.5px;color:#DCE6DD;margin-top:4px}
+.ihero-ic{display:none}
+.ibars{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:16px;direction:ltr}
+.ibars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
+.ibars i{display:block;width:100%;border-radius:6px;background:rgba(255,255,255,.3);min-height:4px}
+.ibars i.cur{background:var(--bg)}
+.ibars span{font-size:11.5px;color:#DCE6DD}
+.ibars span.cur{color:#fff;font-weight:700}
+.paybar{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin:10px 0}
+.paylg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13.5px}
+.paylg span{display:flex;align-items:center;gap:6px}
+.paylg i{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.paylg b{margin-right:auto;font-variant-numeric:tabular-nums}
 
-.itable{background:var(--paper);border-radius:var(--r-l);border:1px solid var(--line);box-shadow:var(--sh-s);overflow:hidden}
-.irow{display:flex;align-items:center;padding:15px 20px;gap:16px;border-bottom:1px solid var(--line-2);transition:background .15s}
+.itable{background:var(--paper);border-radius:var(--r-l);overflow:hidden}
+.irow{display:flex;align-items:center;padding:12px 16px;gap:12px;border-bottom:1px solid var(--line-2);transition:background .15s}
 .irow:last-child{border-bottom:none}
 .irow:hover{background:var(--brand-ll)}
-.irow-n{font-weight:700;font-size:15px;color:var(--ink)}
-.irow-s{font-size:12.5px;color:var(--ink-3);margin-top:1px;font-weight:500}
+.irow-n{font-weight:700;font-size:14.5px;color:var(--ink)}
+.irow-s{font-size:12.5px;color:var(--ink-2);margin-top:1px}
 .ibar-w{flex:1;background:var(--line-2);border-radius:99px;height:7px;overflow:hidden;min-width:60px}
-.ibar{height:100%;background:linear-gradient(90deg,var(--brand),#D08A5A);border-radius:99px;transition:width .7s var(--ease)}
-.irow-v{font-weight:800;color:var(--brand-d);font-size:16px;min-width:82px;text-align:left;font-variant-numeric:tabular-nums}
+.ibar{height:100%;background:var(--brand);border-radius:99px;transition:width .7s var(--ease)}
+.irow-v{font-weight:800;color:var(--ink);font-size:15px;min-width:76px;text-align:left;font-variant-numeric:tabular-nums}
+
+/* ═══ SEGMENTED ═══ */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;background:#E4E0D6;border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{height:38px;border:none;border-radius:10px;background:transparent;color:#3A453D;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s var(--ease)}
+.seg button.on{background:var(--paper);color:var(--ink);font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg.sm{margin:0;background:var(--bg);border-radius:12px;padding:3px;grid-auto-columns:auto}
+.seg.sm button{height:34px;border-radius:9px;padding:0 12px;font-size:13.5px}
+.seg.sm button.on{background:var(--brand);color:#fff;box-shadow:none}
 
 /* ═══ REPORT ═══ */
-.panel{background:var(--paper);border-radius:var(--r-l);border:1px solid var(--line);box-shadow:var(--sh-s);padding:22px 24px;margin-bottom:20px}
+.panel{background:var(--paper);border-radius:var(--r-l);padding:18px 18px;margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;cursor:pointer;font-size:13.5px;font-weight:600;transition:all .16s var(--ease);border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);user-select:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;cursor:pointer;font-size:13.5px;font-weight:600;transition:all .16s var(--ease);border:1.5px solid var(--line);background:var(--paper);color:var(--ink-2);user-select:none;min-height:38px}
 .chip:hover{border-color:var(--brand)}
-.chip.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-d)}
-.chip-c{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--ink-3);display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .16s;flex-shrink:0}
+.chip.on{border-color:var(--brand);background:var(--brand-l);color:var(--brand-dd)}
+.chip-c{width:17px;height:17px;border-radius:5px;border:1.5px solid var(--ink-3);display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
 .chip.on .chip-c{background:var(--brand);border-color:var(--brand);color:#fff}
-.rpt-card{background:var(--paper);border-radius:var(--r-l);border:1px solid var(--line);box-shadow:var(--sh-s);padding:20px 22px;margin-bottom:14px}
-.rpt-h{display:flex;align-items:center;gap:13px;margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid var(--line-2)}
-.rpt-n{flex:1;font-weight:700;font-size:16.5px}
-.rpt-v{font-weight:800;color:var(--brand-d);font-size:18px;font-variant-numeric:tabular-nums;font-family:'Frank Ruhl Libre',serif}
-.rpt-ses{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.rpt-s{background:var(--bg);border-radius:11px;padding:12px 14px;font-size:13.5px}
+.rpt-card{background:var(--paper);border-radius:var(--r-l);padding:16px 18px;margin-bottom:10px}
+.rpt-h{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line-2)}
+.rpt-n{flex:1;font-weight:700;font-size:16px}
+.rpt-v{font-weight:800;color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
+.rpt-ses{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.rpt-s{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px}
 .rpt-s-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.rpt-s-d{font-weight:700;color:var(--brand-d)}
-.rpt-s-a{font-weight:700;color:var(--sand);font-size:12.5px;font-variant-numeric:tabular-nums}
+.rpt-s-d{font-weight:700;color:var(--ink)}
+.rpt-s-a{font-weight:700;color:var(--brand-d);font-size:13px;font-variant-numeric:tabular-nums}
 .rpt-s-t{color:var(--ink-2);margin-top:5px;line-height:1.5}
 
 /* ═══ MODALS ═══ */
-.mbg{display:none;position:fixed;inset:0;background:rgba(42,29,21,.5);z-index:800;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mbg{display:none;position:fixed;inset:0;background:rgba(31,42,34,.45);z-index:800;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .mbg.show{display:flex;animation:fade .2s var(--ease)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.modal{background:var(--paper);border-radius:var(--r-xl);padding:30px;width:100%;max-width:530px;max-height:92vh;overflow-y:auto;box-shadow:var(--sh-l);animation:up .28s var(--ease)}
+.modal{background:var(--bg);border-radius:28px;padding:26px;width:100%;max-width:520px;max-height:92vh;overflow-y:auto;box-shadow:var(--sh-l);animation:up .28s var(--ease)}
 .modal::-webkit-scrollbar{width:4px}
 .modal::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
-.m-t{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:5px;display:flex;align-items:center;gap:10px}
+.m-t{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:2px;display:flex;align-items:center;gap:10px}
 .m-t svg.i{font-size:21px;color:var(--brand)}
-.m-s{font-size:14px;color:var(--ink-2);margin-bottom:22px;font-weight:500}
+.m-s{font-size:14px;color:var(--ink-2);margin-bottom:18px}
 
-.fld{margin-bottom:17px}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.fld label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;margin-bottom:7px}
-.fld input,.fld textarea,.fld select{
-  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:var(--r-s);
-  font-size:15px;direction:rtl;color:var(--ink);background:var(--paper);transition:all .18s var(--ease);
-}
+.fld{margin-bottom:12px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.fld input,.fld textarea,.fld select{width:100%;padding:12px 14px;border:1.5px solid transparent;border-radius:14px;font-size:16px;direction:rtl;color:var(--ink);background:var(--paper);transition:all .18s var(--ease)}
 .fld input:focus,.fld textarea:focus,.fld select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3.5px var(--brand-l)}
-.fld textarea{min-height:92px;resize:vertical;line-height:1.6}
-.fld select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236E5A4C' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
+.fld textarea{min-height:84px;resize:vertical;line-height:1.55}
+.fld select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2356635A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center}
 
-.presets{display:flex;gap:7px;margin-top:9px}
-.preset{flex:1;padding:8px;border:1.5px solid var(--line);background:var(--paper);border-radius:9px;font-size:13.5px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:all .16s var(--ease);font-variant-numeric:tabular-nums}
-.preset:hover{border-color:var(--brand);color:var(--brand)}
-.preset.on{background:var(--brand-l);border-color:var(--brand);color:var(--brand-d)}
+.presets{display:flex;gap:8px;margin-top:8px}
+.preset{flex:1;height:40px;border:none;background:var(--paper);border-radius:12px;font-size:14px;font-weight:600;color:#3A453D;cursor:pointer;transition:all .16s var(--ease);font-variant-numeric:tabular-nums}
+.preset:hover{background:var(--brand-l)}
+.preset.on{background:var(--brand);color:#fff;font-weight:800}
 
-.macts{display:flex;gap:11px;margin-top:24px}
-.bsave{flex:1;padding:13px;background:var(--brand);color:#fff;border:none;border-radius:var(--r-s);font-weight:700;font-size:15px;cursor:pointer;transition:all .2s var(--ease);display:flex;align-items:center;justify-content:center;gap:7px}
-.bsave svg.i{font-size:16px}
-.bsave:hover{background:#C46B48;transform:translateY(-1px);box-shadow:0 6px 18px rgba(177,92,60,.34)}
+.optcard{background:var(--paper);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.optrow{display:flex;align-items:center;gap:12px;padding:10px 14px;min-height:54px;font-weight:600;font-size:15px;border-bottom:1px solid var(--line-2);cursor:pointer}
+.optrow:last-child{border-bottom:none;cursor:default}
+.optrow>span{flex:1}
+.sw{appearance:none;-webkit-appearance:none;width:50px;height:30px;border-radius:15px;background:#D5D0C5;position:relative;cursor:pointer;flex-shrink:0;transition:background .2s var(--ease);margin:0}
+.sw::before{content:'';position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:right .2s var(--ease)}
+.sw:checked{background:var(--brand)}
+.sw:checked::before{right:23px}
+.sw:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.macts{display:flex;gap:10px;margin-top:18px}
+.bsave{flex:1;min-height:52px;padding:13px;background:var(--brand);color:#fff;border:none;border-radius:16px;font-weight:800;font-size:16px;cursor:pointer;transition:all .2s var(--ease);display:flex;align-items:center;justify-content:center;gap:7px}
+.bsave svg.i{font-size:17px}
+.bsave:hover{background:var(--brand-d)}
 .bsave.danger{background:var(--rose)}
-.bsave.danger:hover{background:#B96453;box-shadow:0 6px 18px rgba(168,87,72,.34)}
-.bcancel{flex:1;padding:13px;background:var(--bg);color:var(--ink-2);border:1.5px solid var(--line);border-radius:var(--r-s);font-weight:700;font-size:15px;cursor:pointer;transition:all .18s}
+.bsave.danger:hover{background:#723B1A}
+.bcancel{flex:1;min-height:52px;padding:13px;background:var(--paper);color:var(--ink-2);border:none;border-radius:16px;font-weight:700;font-size:15px;cursor:pointer;transition:all .18s}
 .bcancel:hover{background:var(--line-2)}
-.bdel{width:100%;padding:13px;background:var(--paper);color:var(--rose);border:1.5px solid #EAD4CE;border-radius:var(--r-s);font-weight:700;font-size:15px;cursor:pointer;margin-top:12px;transition:all .18s var(--ease);display:flex;align-items:center;justify-content:center;gap:7px}
+.bdel{width:100%;min-height:48px;padding:12px;background:var(--paper);color:var(--rose);border:none;border-radius:16px;font-weight:700;font-size:15px;cursor:pointer;margin-top:10px;transition:all .18s var(--ease);display:flex;align-items:center;justify-content:center;gap:7px}
 .bdel svg.i{font-size:16px}
-.bdel:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
+.bdel:hover{background:var(--rose-l)}
 
 /* ═══ MOBILE CHROME ═══ */
-.mhead{display:none;position:fixed;top:0;left:0;right:0;height:calc(60px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:var(--brand-dd);z-index:300;align-items:center;padding-right:16px;padding-left:16px;gap:12px}
+.mhead{display:none;position:fixed;top:0;left:0;right:0;height:calc(58px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);background:rgba(242,239,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:300;align-items:center;padding-right:18px;padding-left:18px;gap:12px}
 .mhead-b{display:flex;align-items:center;gap:10px;flex:1}
-.mhead-mark{width:32px;height:32px}
-.mhead-t{font-family:'Frank Ruhl Libre',serif;font-size:16.5px;font-weight:700;color:#fff}
-.mburger{width:40px;height:40px;border:none;background:rgba(255,255,255,.1);border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px}
+.mhead-mark{width:30px;height:30px}
+.mhead-t{font-size:16px;font-weight:800;color:var(--ink)}
+.mburger{width:44px;height:44px;border:none;background:var(--paper);border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--brand-d);font-size:20px}
 
-.mbot{display:none;position:fixed;bottom:0;left:0;right:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--brand-dd);border-top:1px solid rgba(255,255,255,.08);z-index:300;align-items:center;justify-content:space-around;padding-right:6px;padding-left:6px}
-.mnav{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;cursor:pointer;padding:8px 4px;color:rgba(255,255,255,.4);transition:color .18s}
-.mnav svg.i{font-size:20px;stroke-width:1.9}
-.mnav .l{font-size:10.5px;font-weight:700;letter-spacing:.01em}
-.mnav.on{color:#E0A867}
-.mfab{width:50px;height:50px;background:var(--brand);border:none;border-radius:16px;cursor:pointer;font-size:23px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 16px rgba(177,92,60,.5);transition:all .2s var(--ease);flex-shrink:0}
-.mfab:hover,.mfab:active{background:#C46B48;transform:scale(1.05)}
+.mbot{display:none;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:64px;background:var(--paper);border-radius:22px;box-shadow:0 8px 24px rgba(31,42,34,.14);z-index:300;align-items:center;justify-content:space-around;padding:0 8px}
+.mnav{display:flex;align-items:center;justify-content:center;gap:6px;border:none;background:none;cursor:pointer;width:48px;height:48px;border-radius:14px;color:var(--ink-2);transition:all .18s var(--ease);flex:none}
+.mnav svg.i{font-size:22px}
+.mnav .l{display:none;font-size:13.5px;font-weight:700}
+.mnav.on{background:var(--brand-l);color:var(--brand-dd);width:auto;height:44px;padding:0 14px}
+.mnav.on svg.i{font-size:20px}
+.mnav.on .l{display:inline}
+.pfab{display:none;position:fixed;left:18px;bottom:calc(92px + env(safe-area-inset-bottom));height:56px;border:none;border-radius:20px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;align-items:center;gap:8px;padding:0 20px;box-shadow:0 8px 20px rgba(79,107,85,.35);z-index:290;cursor:pointer}
+.pfab svg.i{font-size:20px;stroke-width:2.3}
 
 .mpanel-o{display:none;position:fixed;inset:0;z-index:500}
 .mpanel-o.show{display:block}
-.mpanel-bg{position:fixed;inset:0;background:rgba(42,29,21,.55);backdrop-filter:blur(3px);animation:fade .25s}
-.mpanel{position:fixed;top:0;right:0;bottom:0;width:288px;max-width:85vw;background:var(--brand-dd);overflow-y:auto;transform:translateX(100%);transition:transform .3s var(--ease);box-shadow:var(--sh-l);z-index:1;display:flex;flex-direction:column}
+.mpanel-bg{position:fixed;inset:0;background:rgba(31,42,34,.5);backdrop-filter:blur(3px);animation:fade .25s}
+.mpanel{position:fixed;top:0;right:0;bottom:0;width:288px;max-width:85vw;background:var(--brand-dd);overflow-y:auto;transform:translateX(100%);transition:transform .3s var(--ease);box-shadow:var(--sh-l);z-index:1;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .mpanel-o.show .mpanel{transform:translateX(0)}
 
 /* ═══ TOAST ═══ */
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-size:14.5px;font-weight:600;box-shadow:var(--sh-l);z-index:900;opacity:0;pointer-events:none;transition:all .25s var(--ease);max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{background:none;border:none;color:#E0A867;font-weight:800;font-size:14.5px;cursor:pointer;padding:6px 4px;white-space:nowrap}
+.toast button{background:none;border:none;color:#A9C7AF;font-weight:800;font-size:14.5px;cursor:pointer;padding:6px 4px;white-space:nowrap}
 
 /* ═══ ALERTS / BADGES ═══ */
-.alert{display:flex;align-items:center;gap:14px;background:var(--gold-l);border:1px solid #EBDDBF;border-radius:var(--r-l);padding:14px 18px;margin-bottom:20px}
-.alert-ic{width:38px;height:38px;border-radius:11px;background:#fff;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.alert{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.alert-ic{width:38px;height:38px;border-radius:12px;background:var(--violet-l);color:var(--violet);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .alert-t{font-weight:700;font-size:14.5px;color:var(--ink)}
 .alert-s{font-size:13px;color:var(--ink-2)}
 .alert .btn-g{margin-right:auto}
-.badge-unpaid{display:inline-flex;align-items:center;gap:5px;background:var(--rose-l);color:var(--rose);font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
-.unpaid-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--rose-l);border-radius:var(--r-s);padding:8px 8px 8px 12px;margin-bottom:12px}
+.badge-unpaid{display:inline-flex;align-items:center;gap:5px;background:var(--rose-l);color:var(--rose);font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.badge-unpaid svg.i{display:none}
+.unpaid-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--rose-l);border-radius:12px;padding:6px 6px 6px 12px}
 .unpaid-bar span{color:var(--rose);font-weight:700;font-size:13px}
-.btn-paid{background:#fff;color:var(--rose);border:1.5px solid #EAD4CE;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:36px}
-.btn-paid:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
-.vatbox{background:var(--brand-ll);border:1px solid var(--brand-l);border-radius:var(--r-s);padding:10px 14px;font-size:13.5px;color:var(--ink-2);margin:-4px 0 17px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn-paid{background:var(--brand-l);color:var(--brand-dd);border:none;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:36px}
+.btn-paid:hover{background:var(--brand);color:#fff}
+.unpaid-bar .btn-paid{background:var(--paper);color:var(--rose)}
+.vatbox{padding:0 14px 12px;font-size:13.5px;color:var(--ink-2);display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line-2)}
 .vatbox b{color:var(--ink);font-variant-numeric:tabular-nums}
-.vatline{font-size:12.5px;color:var(--ink-2);background:var(--brand-ll);padding:7px 10px;border-radius:8px;margin-bottom:10px}
-.vatline b{color:var(--ink)}
-.arch-tag{display:inline-block;background:var(--line-2);color:var(--ink-2);font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;vertical-align:middle;margin-right:6px}
-details.arch{margin-top:18px}
+.optrow:has(+ .vatbox:not(.hidden)){border-bottom:none;padding-bottom:2px}
+.panel .fld input,.panel .fld select{background:var(--bg)}
+.arch-tag{display:inline-block;background:var(--line);color:var(--ink-2);font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;vertical-align:middle;margin-right:6px}
+details.arch{margin-top:14px}
 details.arch summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink-2);padding:10px 0;list-style:none;display:flex;align-items:center;gap:8px}
 details.arch summary::-webkit-details-marker{display:none}
 details.arch summary::before{content:'›';display:inline-block;transition:transform .2s;font-size:18px}
 details.arch[open] summary::before{transform:rotate(-90deg)}
 details.arch .pcard{opacity:.72}
 .sb-pt.arch .nm{opacity:.55}
-.bk-sec{background:var(--bg);border-radius:var(--r);padding:16px;margin-top:6px}
+.bk-sec{background:var(--paper);border-radius:var(--r);padding:16px;margin-top:6px}
 .bk-sec p{font-size:13.5px;color:var(--ink-2);margin-bottom:12px;line-height:1.55}
-.bk-last{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.bk-last{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.bk-sec .bcancel{background:var(--bg)}
 
 /* ═══ EMPTY ═══ */
-.empty{text-align:center;padding:48px 20px;color:var(--ink-3)}
-.empty-ic{width:60px;height:60px;margin:0 auto 14px;border-radius:20px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;font-size:27px;color:var(--brand)}
-.empty-t{font-size:16.5px;font-weight:700;color:var(--ink-2);margin-bottom:5px}
-.empty-s{font-size:14px;color:var(--ink-3)}
+.empty{text-align:center;padding:36px 20px;color:var(--ink-3);background:var(--paper);border-radius:var(--r-l)}
+.empty-ic{width:56px;height:56px;margin:0 auto 12px;border-radius:18px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--brand-d)}
+.empty-t{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.empty-s{font-size:14px;color:var(--ink-2)}
 
 /* ═══ RESPONSIVE ═══ */
 @media(max-width:900px){
   .sb{display:none}
   .mhead{display:flex}
   .mbot{display:flex}
-  .main{padding:calc(76px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom))}
-  .ph-t{font-size:24px}
-  .stats{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
-  .st{padding:12px 10px;border-radius:var(--r)}
-  .st:hover{transform:none}
-  .st-ic{display:none}
-  .st-l{font-size:11.5px;margin-bottom:4px}
-  .st-v{font-size:20px}
-  .st-s{font-size:11px;margin-top:5px;line-height:1.35}
-  .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
-  .pgrid{grid-template-columns:1fr}
+  body.on-patient .pfab{display:flex}
+  .main{padding:calc(66px + env(safe-area-inset-top)) 18px calc(104px + env(safe-area-inset-bottom))}
+  body.on-patient .main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+  .ph-t{font-size:26px}
+  .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mgrid{grid-template-columns:1fr}
   .tgrid{grid-template-columns:1fr}
-  .igrid{grid-template-columns:1fr}
-  .frow{grid-template-columns:1fr}
-  .phead{padding:20px}
-  .phead-n{font-size:22px}
-  .ihero{flex-direction:column;align-items:flex-start;padding:26px 24px}
+  .frow{grid-template-columns:1fr 1fr}
+  .ihero{flex-direction:column;align-items:stretch}
   .ihero-v{font-size:36px}
-  .ihero-ic{display:none}
   .irow{flex-wrap:wrap;gap:10px}
   .ibar-w{width:100%;order:3;flex-basis:100%}
   .rpt-ses{grid-template-columns:1fr}
-  .modal{padding:24px 20px;border-radius:var(--r-l)}
+  .sec-add{display:none}
+  .mbg{align-items:flex-end;padding:0}
+  .modal{border-radius:28px 28px 0 0;max-width:none;max-height:94vh;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation:sheet .3s var(--ease)}
+  .modal::before{content:'';display:block;width:40px;height:5px;border-radius:3px;background:#CFCABF;margin:0 auto 14px}
 }
-@media(max-width:480px){
-  .phead-s{grid-template-columns:repeat(3,1fr);gap:8px}
-  .pst{padding:12px 6px}
-  .pst .v{font-size:19px}
-  .pst .l{font-size:10.5px}
+@keyframes sheet{from{transform:translateY(60px);opacity:.5}to{transform:none;opacity:1}}
+@media(max-width:380px){
+  .frow{grid-template-columns:1fr}
+  .hero-v{font-size:30px}
 }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -413,17 +421,19 @@ details.arch .pcard{opacity:.72}
 <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 21h14"/></symbol>
 <symbol id="ic-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
 <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="ic-back" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+<symbol id="ic-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></symbol>
 <symbol id="ic-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
 </defs>
 </svg>
 
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="brandmark" viewBox="0 0 100 100">
-  <rect width="100" height="100" rx="26" fill="#3E2A20"/>
-  <circle cx="50" cy="42" r="21" fill="none" stroke="#E0A867" stroke-width="4.4"/>
-  <path d="M50 63v15" stroke="#E0A867" stroke-width="4.4" stroke-linecap="round"/>
-  <path d="M42 78h16" stroke="#E0A867" stroke-width="4.4" stroke-linecap="round"/>
-  <path d="M50 53V31M50 45l10-7M50 45l-10-7" fill="none" stroke="#C0885A" stroke-width="3.6" stroke-linecap="round"/>
+  <rect width="100" height="100" rx="26" fill="#4F6B55"/>
+  <circle cx="50" cy="42" r="21" fill="none" stroke="#F2EFE8" stroke-width="4.4"/>
+  <path d="M50 63v15" stroke="#F2EFE8" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M42 78h16" stroke="#F2EFE8" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M50 53V31M50 45l10-7M50 45l-10-7" fill="none" stroke="#C6DDCA" stroke-width="3.6" stroke-linecap="round"/>
 </symbol>
 </svg>
 
@@ -436,12 +446,12 @@ details.arch .pcard{opacity:.72}
 </header>
 
 <nav class="mbot">
-  <button class="mnav on" id="mb-home" onclick="mobNav('home')"><svg class="i"><use href="#ic-home"/></svg><span class="l">בית</span></button>
-  <button class="mnav" id="mb-patients" onclick="mobNav('patients')"><svg class="i"><use href="#ic-users"/></svg><span class="l">מטופלים</span></button>
-  <button class="mfab" id="mfab" onclick="fabAction()" aria-label="מטופל חדש"><svg class="i"><use href="#ic-plus"/></svg></button>
-  <button class="mnav" id="mb-income" onclick="mobNav('income')"><svg class="i"><use href="#ic-wallet"/></svg><span class="l">הכנסות</span></button>
-  <button class="mnav" id="mb-report" onclick="mobNav('report')"><svg class="i"><use href="#ic-chart"/></svg><span class="l">דוח</span></button>
+  <button class="mnav on" id="mb-home" onclick="mobNav('home')" aria-label="בית"><svg class="i"><use href="#ic-home"/></svg><span class="l">בית</span></button>
+  <button class="mnav" id="mb-patients" onclick="mobNav('patients')" aria-label="מטופלים"><svg class="i"><use href="#ic-users"/></svg><span class="l">מטופלים</span></button>
+  <button class="mnav" id="mb-income" onclick="mobNav('income')" aria-label="הכנסות"><svg class="i"><use href="#ic-wallet"/></svg><span class="l">הכנסות</span></button>
+  <button class="mnav" id="mb-report" onclick="mobNav('report')" aria-label="דוח"><svg class="i"><use href="#ic-chart"/></svg><span class="l">דוח</span></button>
 </nav>
+<button class="pfab" id="pfab" onclick="openTreatmentModal(null)"><svg class="i"><use href="#ic-plus"/></svg>פגישה חדשה</button>
 
 <div class="mpanel-o" id="panelO">
   <div class="mpanel-bg" onclick="closePanel()"></div>
@@ -487,15 +497,20 @@ details.arch .pcard{opacity:.72}
   <main class="main"><div class="wrap">
     <div id="v-home" class="view">
       <div class="ph">
-        <div class="ph-t" id="hello">שלום</div>
         <div class="ph-s" id="homeDate"></div>
+        <h1 class="ph-t" id="hello">שלום</h1>
       </div>
-      <div class="stats" id="stats"></div>
+      <div id="homeHero"></div>
+      <div class="qa">
+        <button type="button" onclick="newSession()"><span class="qa-ic" style="background:var(--brand-l);color:var(--brand-d)"><svg class="i"><use href="#ic-plus"/></svg></span>פגישה חדשה</button>
+        <button type="button" onclick="openPatientModal(false)"><span class="qa-ic" style="background:var(--sand-l);color:var(--sand)"><svg class="i"><use href="#ic-user-plus"/></svg></span>מטופל חדש</button>
+        <button type="button" onclick="exportBackup()"><span class="qa-ic" style="background:var(--violet-l);color:var(--violet)"><svg class="i"><use href="#ic-download"/></svg></span>גיבוי</button>
+      </div>
       <div id="homeAlerts"></div>
       <div class="sec">
         <div class="sec-h">
-          <div class="sec-t"><svg class="i"><use href="#ic-users"/></svg>המטופלים שלי</div>
-          <button class="btn-g" onclick="openPatientModal(false)"><svg class="i"><use href="#ic-plus"/></svg>מטופל חדש</button>
+          <h2 class="sec-t">מטופלים פעילים</h2>
+          <button class="lnk" id="dashAll" onclick="mobNav('patients')">הכל</button>
         </div>
         <div class="pgrid" id="dashPts"></div>
         <div id="dashArch"></div>
@@ -507,43 +522,50 @@ details.arch .pcard{opacity:.72}
       <div class="igrid" id="ptInfo"></div>
       <div class="sec">
         <div class="sec-h">
-          <div class="sec-t"><svg class="i"><use href="#ic-pulse"/></svg>מהלך הטיפול</div>
-          <button class="btn-g sand" onclick="openMetricModal()"><svg class="i"><use href="#ic-plus"/></svg>הוסף מדד</button>
+          <h2 class="sec-t">מהלך הטיפול</h2>
+          <button class="btn-g sand" onclick="openMetricModal()"><svg class="i"><use href="#ic-plus"/></svg>מדידה</button>
         </div>
         <div class="mgrid" id="ptMetrics"></div>
       </div>
       <div class="sec">
         <div class="sec-h">
-          <div class="sec-t"><svg class="i"><use href="#ic-target"/></svg>כרטיסיות טיפול</div>
-          <button class="btn-g" onclick="openTreatmentModal(null)"><svg class="i"><use href="#ic-plus"/></svg>הוסף כרטיסיה</button>
+          <h2 class="sec-t" id="ptTreatsT">פגישות</h2>
+          <span class="sec-x" id="ptTreatsSum"></span>
+          <button class="btn-g sec-add" onclick="openTreatmentModal(null)"><svg class="i"><use href="#ic-plus"/></svg>פגישה חדשה</button>
         </div>
         <div class="tgrid" id="ptTreats"></div>
       </div>
     </div>
 
     <div id="v-income" class="view hidden">
-      <div class="ph"><div class="ph-t">הכנסות</div><div class="ph-s">מעקב לפי חודש ולפי מטופל</div></div>
-      <div class="ihero">
-        <div>
-          <div class="ihero-l">סך הכנסות — כל התקופות</div>
-          <div class="ihero-v" id="incTotal">₪0</div>
-          <div class="ihero-s" id="incMonth"></div>
-          <div class="ihero-s" id="incExtra" style="margin-top:2px"></div>
-        </div>
-        <svg class="i ihero-ic"><use href="#ic-wallet"/></svg>
+      <div class="ph ph-row"><h1 class="ph-t">הכנסות</h1>
+        <button class="btn-g" onclick="showView('report')"><svg class="i"><use href="#ic-chart"/></svg>הפקת דוח</button></div>
+      <div class="seg" id="incSeg">
+        <button type="button" data-p="month" onclick="setIncP('month')">החודש</button>
+        <button type="button" data-p="year" onclick="setIncP('year')">השנה</button>
+        <button type="button" data-p="all" onclick="setIncP('all')">הכל</button>
       </div>
+      <div class="ihero" style="display:block">
+        <div class="ihero-l" id="incLbl"></div>
+        <div class="ihero-v" id="incTotal">₪0</div>
+        <div class="ihero-s" id="incMonth"></div>
+        <div class="ihero-s" id="incExtra" style="margin-top:2px"></div>
+        <div id="incBars"></div>
+      </div>
+      <div id="incPay"></div>
+      <div id="incUnpaid"></div>
       <div class="sec">
-        <div class="sec-h"><div class="sec-t"><svg class="i"><use href="#ic-cal"/></svg>לפי חודש</div></div>
+        <div class="sec-h"><h2 class="sec-t">לפי חודש</h2></div>
         <div class="itable" id="incByMonth"></div>
       </div>
       <div class="sec">
-        <div class="sec-h"><div class="sec-t"><svg class="i"><use href="#ic-user"/></svg>לפי מטופל</div></div>
+        <div class="sec-h"><h2 class="sec-t">לפי מטופל</h2></div>
         <div class="itable" id="incByPt"></div>
       </div>
     </div>
 
     <div id="v-report" class="view hidden">
-      <div class="ph"><div class="ph-t">דוח תקופתי</div><div class="ph-s">סיכום מסודר לדיווח — בחרי תקופה, מטופלים, דרך תשלום וקבלה</div></div>
+      <div class="ph"><h1 class="ph-t">דוח תקופתי</h1><div class="ph-s">סיכום מסודר לדיווח — בחרי תקופה, מטופלים, דרך תשלום וקבלה</div></div>
       <div class="panel">
         <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap">
           <div class="fld" style="margin:0;flex:1;min-width:150px"><label>מתאריך</label><input type="date" id="rFrom"></div>
@@ -626,11 +648,11 @@ details.arch .pcard{opacity:.72}
 
 <div class="mbg" id="mdTreat"><div class="modal">
   <div class="m-t"><svg class="i"><use href="#ic-target"/></svg><span id="mdTreatTitle">כרטיסיית טיפול</span></div>
-  <div class="m-s">תיעוד פגישה — תאריך, תשלום ותוכן</div>
+  <div class="m-s" id="mdTreatSub">תיעוד פגישה — תאריך, תשלום ותוכן</div>
   <form id="frmTreat">
     <div class="frow">
-      <div class="fld"><label>תאריך הפגישה</label><input type="date" id="tDate" required></div>
-      <div class="fld"><label>סכום לתשלום (₪)</label><input type="number" id="tAmount" min="0" step="10" required oninput="syncPreset()">
+      <div class="fld"><label for="tDate">תאריך</label><input type="date" id="tDate" required></div>
+      <div class="fld"><label for="tAmount">סכום (₪)</label><input type="number" id="tAmount" min="0" step="10" required oninput="syncPreset()">
         <div class="presets">
           <button type="button" class="preset" data-v="300" onclick="setAmt(300)">₪300</button>
           <button type="button" class="preset" data-v="350" onclick="setAmt(350)">₪350</button>
@@ -638,28 +660,24 @@ details.arch .pcard{opacity:.72}
         </div>
       </div>
     </div>
-    <div class="frow">
-      <div class="fld"><label>דרך תשלום</label><select id="tPayment">
-        <option value="">בחרי דרך תשלום</option>
-        <option value="מזומן">מזומן</option>
-        <option value="ביט">ביט</option>
-        <option value="פייבוקס">פייבוקס</option>
-        <option value="אחר">אחר</option>
-      </select></div>
-      <div class="fld" style="display:flex;align-items:flex-end;gap:8px">
-        <input type="checkbox" id="tReceipt" style="width:auto;margin:0" onchange="updateVatBox()">
-        <label for="tReceipt" style="margin:0;flex:1">עם קבלה</label>
+    <div class="fld"><label>אמצעי תשלום</label>
+      <input type="hidden" id="tPayment">
+      <div class="seg" id="tPaySeg" style="margin:0">
+        <button type="button" data-pm="מזומן" onclick="setPm('מזומן')">מזומן</button>
+        <button type="button" data-pm="ביט" onclick="setPm('ביט')">ביט</button>
+        <button type="button" data-pm="פייבוקס" onclick="setPm('פייבוקס')">פייבוקס</button>
+        <button type="button" data-pm="אחר" onclick="setPm('אחר')">אחר</button>
       </div>
     </div>
-    <div id="vatBox" class="vatbox hidden"></div>
-    <div class="fld"><label>סטטוס תשלום</label>
-      <div class="presets" style="margin-top:0">
-        <button type="button" class="preset" id="tPaidY" onclick="setPaid(true)">שולם</button>
-        <button type="button" class="preset" id="tPaidN" onclick="setPaid(false)">טרם שולם</button>
+    <div class="optcard">
+      <label class="optrow" for="tReceipt"><span>עם קבלה</span><input type="checkbox" id="tReceipt" class="sw" onchange="updateVatBox()"></label>
+      <div id="vatBox" class="vatbox hidden"></div>
+      <div class="optrow"><span>סטטוס תשלום</span>
+        <div class="seg sm"><button type="button" id="tPaidY" onclick="setPaid(true)">שולם</button><button type="button" id="tPaidN" onclick="setPaid(false)">טרם שולם</button></div>
       </div>
     </div>
-    <div class="fld"><label>שיעורי בית</label><textarea id="tHomework" placeholder="מה נשלח לתרגול עד הפגישה הבאה..."></textarea></div>
-    <div class="fld"><label>נושאים שעובדו בפגישה</label><textarea id="tTopics" placeholder="נושאים, טכניקות, תובנות..."></textarea></div>
+    <div class="fld"><label for="tTopics">נושאי הפגישה</label><textarea id="tTopics" placeholder="נושאים, טכניקות, תובנות..."></textarea></div>
+    <div class="fld"><label for="tHomework">משימת בית</label><textarea id="tHomework" placeholder="מה נשלח לתרגול עד הפגישה הבאה..."></textarea></div>
     <div class="macts">
       <button type="submit" class="bsave"><svg class="i"><use href="#ic-save"/></svg>שמירה</button>
       <button type="button" class="bcancel" onclick="closeM('mdTreat')">ביטול</button>
@@ -692,9 +710,9 @@ details.arch .pcard{opacity:.72}
 </div></div>
 
 <div class="mbg" id="mdPicker"><div class="modal" style="max-width:420px">
-  <div class="m-t"><svg class="i"><use href="#ic-users"/></svg>בחירת מטופל</div>
-  <div class="m-s">בחרי מטופל לצפייה בתיק</div>
-  <button class="sb-cta" style="background:var(--brand);margin-bottom:16px" onclick="closeM('mdPicker');openPatientModal(false)"><svg class="i"><use href="#ic-plus"/></svg>מטופל חדש</button>
+  <div class="m-t"><svg class="i"><use href="#ic-users"/></svg><span id="pkT">בחירת מטופל</span></div>
+  <div class="m-s" id="pkS">בחרי מטופל לצפייה בתיק</div>
+  <button class="sb-cta" style="margin-bottom:14px" onclick="closeM('mdPicker');openPatientModal(false)"><svg class="i"><use href="#ic-plus"/></svg>מטופל חדש</button>
   <div id="pickerList"></div>
   <div class="macts"><button class="bcancel" onclick="closeM('mdPicker')">סגירה</button></div>
 </div></div>
@@ -702,7 +720,7 @@ details.arch .pcard{opacity:.72}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_VERSION='20261222-v3';
+const APP_VERSION='20261222-v4-sage';
 const ic=(n,c='')=>`<svg class="i ${c}"><use href="#ic-${n}"/></svg>`;
 let patients={},currentId=null,editTreatId=null,rptOff={},rptOffPayment={},rptOffReceipt={},view='home';
 let settings={name:'תמי'};
@@ -710,7 +728,7 @@ const VAT=0.18;
 
 const MET={anxiety:'שאלון חרדה',depression:'שאלון דיכאון',mood1:'יומן מצב רוח 1',mood2:'יומן מצב רוח 2',mood3:'יומן מצב רוח 3'};
 const MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
-const PALETTE=['#B15C3C','#C0885A','#A85748','#9E6B3A','#8C6142','#AD843A','#A56A4A','#7E5A3E','#C47A52','#96543A'];
+const PALETTE=[['#E3EBE3','#2C4331'],['#F1E6D8','#6B4A26'],['#E8E6F0','#45406A'],['#F6E3D6','#7A3F1E'],['#DDEBEA','#2B5654'],['#EFEBD6','#5A5222']];
 
 const esc=s=>{const d=document.createElement('div');d.textContent=s||'';return d.innerHTML};
 const genId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -725,7 +743,8 @@ const isUnpaid=t=>t.unpaid===true;
 const ptTotal=p=>(p.treatments||[]).reduce((s,t)=>s+amt(t),0);
 const ptDebt=p=>(p.treatments||[]).filter(isUnpaid).reduce((s,t)=>s+amt(t),0);
 const mKey=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')};
-const avColor=id=>PALETTE[Math.abs(Object.keys(patients).indexOf(id))%PALETTE.length];
+const avSt=id=>{const c=PALETTE[Math.abs(Object.keys(patients).indexOf(id))%PALETTE.length];return `background:${c[0]};color:${c[1]}`};
+const ddmm=d=>d?d.slice(8,10)+'.'+d.slice(5,7):'';
 function inits(n){const p=(n||'?').trim().split(/\s+/);return ((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()}
 function fmtMon(k){if(!k||k==='none')return 'ללא תאריך';const[y,m]=k.split('-');return MONTHS[+m-1]+' '+y}
 
@@ -791,12 +810,24 @@ function syncMobNav(){
     const b=document.getElementById('mb-'+n);if(!b)return;
     b.classList.toggle('on',n===view||(n==='patients'&&view==='patient'));
   });
-  const f=document.getElementById('mfab');
-  if(f)f.setAttribute('aria-label',view==='patient'?'כרטיסיית טיפול חדשה':'מטופל חדש');
+  document.body.classList.toggle('on-patient',view==='patient');
 }
-function fabAction(){if(view==='patient'&&patients[currentId])openTreatmentModal(null);else openPatientModal(false)}
+let pickMode='view';
+function openPicker(mode){
+  pickMode=mode;
+  document.getElementById('pkT').textContent=mode==='session'?'פגישה חדשה':'בחירת מטופל';
+  document.getElementById('pkS').textContent=mode==='session'?'עם מי הפגישה?':'בחרי מטופל לצפייה בתיק';
+  renderPicker();document.getElementById('mdPicker').classList.add('show');
+}
+function pickFrom(id){closeM('mdPicker');pick(id);if(pickMode==='session')openTreatmentModal(null)}
+function newSession(){
+  const act=Object.values(patients).filter(p=>!p.archived);
+  if(!act.length){openPatientModal(false);return}
+  if(act.length===1){pick(act[0].id);openTreatmentModal(null);return}
+  openPicker('session');
+}
 function mobNav(v){
-  if(v==='patients'){renderPicker();document.getElementById('mdPicker').classList.add('show');}
+  if(v==='patients')openPicker('view');
   else showView(v);
 }
 function openPanel(){renderSidebar();document.getElementById('panelO').classList.add('show')}
@@ -805,7 +836,7 @@ function closePanel(){document.getElementById('panelO').classList.remove('show')
 function renderSidebar(q=''){
   const all=Object.values(patients).filter(p=>!q||(p.name||'').includes(q));
   const row=p=>`<div class="sb-pt ${p.id===currentId?'on':''} ${p.archived?'arch':''}" onclick="pick('${p.id}')">
-        <div class="av av-xs" style="background:${avColor(p.id)}">${inits(p.name)}</div>
+        <div class="av av-xs" style="${avSt(p.id)}">${inits(p.name)}</div>
         <div class="nm">${esc(p.name)}</div><div class="ct">${(p.treatments||[]).length}</div></div>`;
   const act=all.filter(p=>!p.archived),arc=all.filter(p=>p.archived);
   const html=all.length===0
@@ -816,11 +847,11 @@ function renderSidebar(q=''){
 }
 function renderPicker(){
   const all=Object.values(patients);
-  const row=p=>`<div class="sb-pt" style="background:var(--bg);margin-bottom:8px;padding:12px${p.archived?';opacity:.6':''}" onclick="pick('${p.id}');closeM('mdPicker')">
-        <div class="av av-s" style="background:${avColor(p.id)}">${inits(p.name)}</div>
+  const row=p=>`<div class="sb-pt" style="background:var(--paper);margin-bottom:8px;padding:12px;border-radius:16px${p.archived?';opacity:.6':''}" onclick="pickFrom('${p.id}')">
+        <div class="av av-s" style="${avSt(p.id)}">${inits(p.name)}</div>
         <div class="nm" style="color:var(--ink);font-size:15px">${esc(p.name)}</div>
         <div class="ct" style="color:var(--ink-3)">${(p.treatments||[]).length}</div></div>`;
-  const act=all.filter(p=>!p.archived),arc=all.filter(p=>p.archived);
+  const act=all.filter(p=>!p.archived),arc=pickMode==='session'?[]:all.filter(p=>p.archived);
   document.getElementById('pickerList').innerHTML=all.length===0
     ?'<div class="empty" style="padding:24px"><div class="empty-t">אין מטופלים עדיין</div></div>'
     :act.map(row).join('')+(arc.length?'<div style="font-size:12px;font-weight:700;color:var(--ink-2);margin:14px 4px 8px">ארכיון</div>'+arc.map(row).join(''):'');
@@ -828,15 +859,12 @@ function renderPicker(){
 function pick(id){currentId=id;renderSidebar();showView('patient');renderPatient();}
 
 function pcard(p){
-  const d=ptDebt(p);
-  return `<div class="pcard" onclick="pick('${p.id}')">
-        <div class="pcard-h"><div class="av av-m" style="background:${avColor(p.id)}">${inits(p.name)}</div>
-          <div><div class="pcard-n">${esc(p.name)}</div><div class="pcard-m">גיל ${p.age||'—'} · מ־${fmtDs(p.startDate)}</div></div></div>
-        <div class="pcard-s">
-          <div class="pms"><div class="v" style="color:var(--brand)">${(p.treatments||[]).length}</div><div class="l">פגישות</div></div>
-          <div class="pms"><div class="v" style="color:var(--gold)">${money(ptTotal(p))}</div><div class="l">הכנסות</div></div>
-        </div>
-        ${d?`<div style="margin-top:10px"><span class="badge-unpaid">${ic('clock')}טרם שולם ${money(d)}</span></div>`:''}</div>`;
+  const d=ptDebt(p),tr=p.treatments||[];
+  const last=tr.reduce((m,t)=>t.date&&t.date>m?t.date:m,'');
+  return `<button type="button" class="pcard" onclick="pick('${p.id}')">
+        <span class="pcard-h"><span class="av av-s" style="${avSt(p.id)}">${inits(p.name)}</span><span class="pcard-n">${esc(p.name)}</span></span>
+        <span class="pcard-m">${tr.length?tr.length+' פגישות'+(last?' · אחרונה '+ddmm(last):''):'עוד אין פגישות'}</span>
+        ${d?`<span class="pcard-due">טרם שולם ${money(d)}</span>`:''}</button>`;
 }
 function lastBackup(){try{return localStorage.getItem('lastBackupAt')}catch(e){return null}}
 function backupAlert(){
@@ -847,42 +875,66 @@ function backupAlert(){
   return `<div class="alert"><div class="alert-ic">${ic('download')}</div>
       <div><div class="alert-t">${days===null?'עדיין לא נשמר גיבוי':'הגיבוי האחרון לפני '+days+' ימים'}</div>
       <div class="alert-s">הנתונים שמורים רק במכשיר הזה</div></div>
-      <button class="btn-g" onclick="exportBackup()">${ic('download')}גיבוי עכשיו</button></div>`;
+      <button class="btn-g" onclick="exportBackup()">גיבוי עכשיו</button></div>`;
 }
-function unpaidSection(){
+function unpaidList(){
   const list=[];
   Object.values(patients).forEach(p=>(p.treatments||[]).forEach(t=>{if(isUnpaid(t))list.push({p,t})}));
+  return list;
+}
+function unpaidRow(){
+  const list=unpaidList();if(!list.length)return '';
+  const sum=list.reduce((s,x)=>s+amt(x.t),0);
+  const names=[...new Set(list.map(x=>(x.p.name||'').split(/\s+/)[0]))];
+  const who=names.length<=3?names.join(', '):names.slice(0,3).join(', ')+' ועוד';
+  return `<div class="urow"><span class="urow-dot"></span>
+      <div style="flex:1;min-width:0"><div class="urow-t">ממתין לתשלום · ${money(sum)}</div>
+      <div class="urow-s">${list.length===1?'פגישה אחת':list.length+' פגישות'} · ${esc(who)}</div></div>
+      <button class="lnk" onclick="showView('income')">לרשימה</button></div>`;
+}
+function unpaidSection(){
+  const list=unpaidList();
   if(!list.length)return '';
   list.sort((a,b)=>(a.t.date||'').localeCompare(b.t.date||''));
   const sum=list.reduce((s,x)=>s+amt(x.t),0);
-  return `<div class="sec"><div class="sec-h"><div class="sec-t">${ic('clock')}ממתין לתשלום</div><span class="badge-unpaid">${money(sum)}</span></div>
+  return `<div class="sec"><div class="sec-h"><h2 class="sec-t">ממתין לתשלום</h2><span class="badge-unpaid">${money(sum)}</span></div>
     <div class="itable">${list.map(({p,t})=>`<div class="irow">
-      <div class="av av-xs" style="background:${avColor(p.id)}">${inits(p.name)}</div>
+      <span class="urow-dot"></span>
       <div style="flex:1;min-width:0;cursor:pointer" onclick="pick('${p.id}')"><div class="irow-n">${esc(p.name)}</div><div class="irow-s">${fmtDs(t.date)}</div></div>
       <div class="irow-v" style="min-width:0">${money(amt(t))}</div>
       <button class="btn-paid" onclick="markPaid('${p.id}','${t.id}')">שולם ✓</button></div>`).join('')}</div></div>`;
 }
 
+/* income per month for the last n months (oldest first) */
+function lastMonths(n){
+  const now=new Date(),out=[];
+  for(let i=n-1;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    out.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),m:d.getMonth(),sum:0});
+  }
+  Object.values(patients).forEach(p=>(p.treatments||[]).forEach(t=>{
+    const o=t.date&&out.find(x=>t.date.startsWith(x.key));if(o)o.sum+=amt(t);
+  }));
+  return out;
+}
 function renderDash(){
   document.getElementById('hello').textContent=settings.name?('שלום, '+settings.name):'שלום';
-  const k=mKey();let sess=0,ms=0,inc=0,mi=0;
+  const k=mKey();let ms=0,mi=0;
   Object.values(patients).forEach(p=>(p.treatments||[]).forEach(t=>{
-    const a=amt(t);sess++;inc+=a;
-    if(t.date&&t.date.startsWith(k)){ms++;mi+=a}
+    if(t.date&&t.date.startsWith(k)){ms++;mi+=amt(t)}
   }));
   const all=Object.values(patients),act=all.filter(p=>!p.archived),arc=all.filter(p=>p.archived);
-  document.getElementById('stats').innerHTML=`
-    <div class="st"><div class="st-ic" style="background:var(--brand-l);color:var(--brand)">${ic('users')}</div>
-      <div class="st-l">מטופלים</div><div class="st-v">${act.length}</div>
-      <div class="st-s">${arc.length?arc.length+' בארכיון':'בטיפול פעיל'}</div></div>
-    <div class="st"><div class="st-ic" style="background:var(--sand-l);color:var(--sand)">${ic('target')}</div>
-      <div class="st-l">פגישות החודש</div><div class="st-v">${ms}</div>
-      <div class="st-s">מתוך ${sess} בסך הכל</div></div>
-    <div class="st"><div class="st-ic" style="background:var(--gold-l);color:var(--gold)">${ic('wallet')}</div>
-      <div class="st-l">הכנסות החודש</div><div class="st-v">${money(mi)}</div>
-      <div class="st-s">סך הכל ${money(inc)}</div></div>`;
+  const mon=lastMonths(6),mx=Math.max(...mon.map(x=>x.sum),1);
+  document.getElementById('homeHero').innerHTML=`<div class="hero">
+      <div><div class="hero-l">הכנסות ב${MONTHS[new Date().getMonth()]}</div>
+        <div class="hero-v">${money(mi)}</div>
+        <div class="hero-s">${ms} פגישות · ${act.length} מטופלים</div></div>
+      <div class="hbars" role="img" aria-label="הכנסות בחצי השנה האחרונה: ${mon.map(x=>MONTHS[x.m]+' '+money(x.sum)).join(', ')}">
+        ${mon.map((x,i)=>`<i class="${i===mon.length-1?'cur':''}" style="height:${Math.max(4,Math.round(x.sum/mx*62))}px"></i>`).join('')}</div>
+    </div>`;
 
-  document.getElementById('homeAlerts').innerHTML=backupAlert()+unpaidSection();
+  document.getElementById('homeAlerts').innerHTML=backupAlert()+unpaidRow();
+  document.getElementById('dashAll').textContent=all.length?'הכל ('+all.length+')':'הכל';
 
   document.getElementById('dashPts').innerHTML=act.length===0
     ?`<div class="empty" style="grid-column:1/-1"><div class="empty-ic">${ic('users')}</div>
@@ -923,8 +975,9 @@ function metricCharts(met){
       const lp=xy[xy.length-1];
       chart=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(MET[type]||type)}: ${val.map(p=>fmtDs(p.date)+' '+p.s).join(', ')}">
         <line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="var(--line)" stroke-width="1"/>
-        <polyline points="${xy.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-        ${xy.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--brand)" stroke="var(--paper)" stroke-width="2"/>`).join('')}
+        <path d="M${xy.map(p=>p.join(',')).join(' L')} L${lp[0]},${H-B} L${xy[0][0]},${H-B} Z" fill="var(--brand-l)"/>
+        <polyline points="${xy.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--brand)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        ${xy.map(([x,y],j)=>j===xy.length-1?`<circle cx="${x}" cy="${y}" r="6" fill="var(--brand)"/>`:`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--paper)" stroke="var(--brand)" stroke-width="2.5"/>`).join('')}
         <text x="${lp[0]}" y="${lp[1]-10}" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">${val[val.length-1].s}</text>
         <text x="${L}" y="${H-6}" text-anchor="start" font-size="10.5" fill="var(--ink-2)">${fmtDs(val[0].date)}</text>
         <text x="${W-R}" y="${H-6}" text-anchor="end" font-size="10.5" fill="var(--ink-2)">${fmtDs(val[val.length-1].date)}</text>
@@ -934,7 +987,7 @@ function metricCharts(met){
     return `<div class="mchart">
       <div class="mchart-h">
         <div><div class="mchart-t">${esc(MET[type]||type)}</div><div class="mchart-v">${esc(String(last.score))}</div></div>
-        <div class="mchart-d">${delta||(pts.length+' מדידות')}</div>
+        <div class="mchart-d">${delta||(pts.length===1?'מדידה אחת':pts.length+' מדידות')}</div>
       </div>
       ${chart}
       <div class="mlist">${pts.map(p=>`<span class="mpt">${fmtDs(p.date)} · <b>${esc(String(p.score))}</b><button type="button" onclick="askDelMetric(${p.i})" aria-label="מחיקת מדידה">${ic('x')}</button></span>`).join('')}</div>
@@ -945,28 +998,26 @@ function metTip(el){const c=document.getElementById(el.dataset.cap);if(c)c.textC
 
 function renderPatient(){
   const p=patients[currentId];if(!p)return;
-  const tr=p.treatments||[],k=mKey();
-  const mCount=tr.filter(t=>t.date&&t.date.startsWith(k)).length;
-  const c=avColor(currentId),debt=ptDebt(p);
+  const tr=p.treatments||[],debt=ptDebt(p);
   document.getElementById('ptHead').innerHTML=`
     <div class="phead">
-      <div class="phead-t">
-        <div class="av av-l" style="background:${c}">${inits(p.name)}</div>
-        <div style="flex:1;min-width:0"><div class="phead-n">${esc(p.name)}${p.archived?'<span class="arch-tag">בארכיון</span>':''}</div>
-          <div class="phead-m">גיל ${p.age||'—'} · בטיפול מ־${fmtD(p.startDate)}</div>
-          ${debt?`<div style="margin-top:8px"><span class="badge-unpaid">${ic('clock')}טרם שולם ${money(debt)}</span></div>`:''}</div>
-        <button class="ibtn" onclick="openPatientModal(true)" title="עריכה" aria-label="עריכת פרטי מטופל">${ic('pencil')}</button>
+      <div class="phead-bar">
+        <button class="ibtn" onclick="showView('home')" aria-label="חזרה למסך הבית">${ic('back')}</button>
+        <div style="flex:1"></div>
+        <button class="ibtn" onclick="openPatientModal(true)" aria-label="עריכת פרטי מטופל">${ic('pencil')}</button>
+        <button class="ibtn" onclick="toggleArchive()" aria-label="${p.archived?'החזרה לטיפול פעיל':'העברה לארכיון'}">${ic('archive')}</button>
       </div>
-      <div class="phead-s">
-        <div class="pst"><div class="v" style="color:var(--brand)">${tr.length}</div><div class="l">פגישות</div></div>
-        <div class="pst"><div class="v" style="color:var(--gold)">${money(ptTotal(p))}</div><div class="l">סך הכנסות</div></div>
-        <div class="pst"><div class="v" style="color:var(--sand)">${mCount}</div><div class="l">החודש</div></div>
+      <div class="phead-t">
+        <div class="av av-l" style="${avSt(currentId)}">${inits(p.name)}</div>
+        <div style="flex:1;min-width:0"><h1 class="phead-n">${esc(p.name)}${p.archived?'<span class="arch-tag">בארכיון</span>':''}</h1>
+          <div class="phead-m">גיל ${p.age||'—'} · בטיפול מ־${fmtD(p.startDate)}</div></div>
+        ${debt?`<span class="badge-unpaid">טרם שולם ${money(debt)}</span>`:''}
       </div>
     </div>`;
 
   const info=document.getElementById('ptInfo');
-  info.innerHTML=p.reason?`<div class="ichip full"><div class="l">${ic('info')}סיבת ההתייעצות</div>
-      <div class="v" style="font-weight:500;line-height:1.6;white-space:pre-wrap">${esc(p.reason)}</div></div>`:'';
+  info.innerHTML=p.reason?`<div class="ichip"><div class="l">סיבת פנייה</div>
+      <div class="v" style="line-height:1.55;white-space:pre-wrap">${esc(p.reason)}</div></div>`:'';
   info.classList.toggle('hidden',!p.reason);
 
   const met=p.metrics||[];
@@ -975,48 +1026,74 @@ function renderPatient(){
        <div class="empty-t">אין מדדים עדיין</div><div class="empty-s">הוסיפי שאלון או יומן מעקב — מהמדידה השנייה יופיע גרף</div></div>`
     :metricCharts(met);
 
+  document.getElementById('ptTreatsT').textContent=tr.length?'פגישות ('+tr.length+')':'פגישות';
+  document.getElementById('ptTreatsSum').textContent=tr.length?'סה״כ '+money(ptTotal(p)):'';
+  /* newest first on screen; numbering stays by date */
   document.getElementById('ptTreats').innerHTML=tr.length===0
     ?`<div class="empty" style="grid-column:1/-1"><div class="empty-ic">${ic('target')}</div>
-       <div class="empty-t">אין כרטיסיות עדיין</div><div class="empty-s">הוסיפי כרטיסיה לכל פגישה</div></div>`
-    :tr.map((t,i)=>`<div class="tcard">
-        <div class="tcard-h">
-          <div><div class="tcard-num">פגישה מס׳ ${i+1}</div><div class="tcard-date">${fmtDs(t.date)}</div></div>
-          <div class="tcard-amt">${money(amt(t))}</div>
+       <div class="empty-t">אין פגישות עדיין</div><div class="empty-s">לחצי "פגישה חדשה" כדי לתעד פגישה</div></div>`
+    :tr.map((t,i)=>({t,i})).reverse().map(({t,i})=>{
+      const meta=[t.payment_method?esc(t.payment_method):'',t.with_receipt?'עם קבלה':'',t.with_receipt?`לפני מע״מ ${money(netAmt(t))} · מע״מ ${money(vatAmt(t))}`:''].filter(Boolean).join(' · ');
+      return `<div class="tcard">
+        <div class="tc-top">
+          <div><div class="tc-num">פגישה ${i+1}</div><div class="tc-date">${fmtDs(t.date)}</div></div>
+          <div class="tc-amt">${money(amt(t))}</div>
+          <span class="pill ${isUnpaid(t)?'due':'ok'}">${isUnpaid(t)?'טרם שולם':'שולם'}</span>
         </div>
-        <div class="tcard-b">
-          ${isUnpaid(t)?`<div class="unpaid-bar"><span>טרם שולם</span><button class="btn-paid" onclick="markPaid('${currentId}','${t.id}')">סמני כשולם</button></div>`:''}
-          ${t.payment_method||t.with_receipt?`<div style="font-size:12px;color:var(--ink-2);margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap"><span>${t.payment_method?'💳 '+esc(t.payment_method):''}</span><span>${t.with_receipt?'✓ עם קבלה':''}</span></div>`:''}
-          ${t.with_receipt?`<div class="vatline">לפני מע״מ <b>${money(netAmt(t))}</b> · מע״מ <b>${money(vatAmt(t))}</b></div>`:''}
-          ${t.homework?`<div class="tf"><div class="tf-l">${ic('note')}שיעורי בית</div><div class="tf-v">${esc(t.homework)}</div></div>`:''}
-          ${t.topics?`<div class="tf"><div class="tf-l">${ic('sparkle')}נושאים בפגישה</div><div class="tf-v">${esc(t.topics)}</div></div>`:''}
-          ${!t.homework&&!t.topics?'<div style="color:var(--ink-3);font-size:14px;text-align:center;padding:10px">לא תועדו פרטים</div>':''}
-          <div class="tacts">
-            <button class="bact e" onclick="openTreatmentModal('${t.id}')">${ic('pencil')}עריכה</button>
-            <button class="bact d" onclick="askDelTreat('${t.id}')">${ic('trash')}מחיקה</button>
-          </div>
-        </div></div>`).join('');
+        ${meta?`<div class="tc-meta">${meta}</div>`:''}
+        ${isUnpaid(t)?`<div class="unpaid-bar"><span>הפגישה עוד לא שולמה</span><button class="btn-paid" onclick="markPaid('${currentId}','${t.id}')">סמני כשולם</button></div>`:''}
+        ${t.topics?`<div class="tf"><div class="tf-l">נושאים</div><div class="tf-v">${esc(t.topics)}</div></div>`:''}
+        ${t.homework?`<div class="tf"><div class="tf-l">משימת בית</div><div class="tf-v">${esc(t.homework)}</div></div>`:''}
+        ${!t.homework&&!t.topics?'<div class="tc-none">לא תועדו פרטים</div>':''}
+        <div class="tacts">
+          <button class="bact e" onclick="openTreatmentModal('${t.id}')">${ic('pencil')}עריכה</button>
+          <button class="bact d" onclick="askDelTreat('${t.id}')">${ic('trash')}מחיקה</button>
+        </div></div>`;
+    }).join('');
 }
 
 function moneyExtra(total,net,hasVat,debt){
   return [hasVat?`לפני מע״מ ${money(net)} · מע״מ ${money(total-net)}`:'',debt?`טרם שולם ${money(debt)}`:''].filter(Boolean).join(' · ');
 }
+let incP='month';
+function setIncP(v){incP=v;renderIncome()}
+const PAY_COL={'ביט':'#4F6B55','מזומן':'#C9A36A','פייבוקס':'#8E86B5','אחר':'#B9B3A6','':'#DAD5CB'};
 function renderIncome(){
-  const k=mKey();let tot=0,mt=0,net=0,debt=0,hasVat=false;const byM={},byP=[];
+  const k=mKey(),y=k.slice(0,4);
+  const inP=t=>incP==='all'||(t.date&&t.date.startsWith(incP==='month'?k:y));
+  let tot=0,cnt=0,net=0,debt=0,hasVat=false;const byM={},byP=[],byPay={};
   Object.values(patients).forEach(p=>{
     let pt=0,pm=0;
     (p.treatments||[]).forEach(t=>{
-      const a=amt(t);tot+=a;pt+=a;net+=netAmt(t);
-      if(t.with_receipt)hasVat=true;
-      if(isUnpaid(t))debt+=a;
+      const a=amt(t);pt+=a;
       const key=t.date?t.date.slice(0,7):'none';
       byM[key]=(byM[key]||0)+a;
-      if(key===k){mt+=a;pm+=a}
+      if(key===k)pm+=a;
+      if(!inP(t))return;
+      tot+=a;cnt++;net+=netAmt(t);
+      if(t.with_receipt)hasVat=true;
+      if(isUnpaid(t))debt+=a;
+      const pmk=PAY_COL[t.payment_method]?t.payment_method:(t.payment_method?'אחר':'');
+      byPay[pmk]=(byPay[pmk]||0)+a;
     });
     byP.push({id:p.id,name:p.name,total:pt,month:pm});
   });
+  document.querySelectorAll('#incSeg button').forEach(b=>b.classList.toggle('on',b.dataset.p===incP));
+  document.getElementById('incLbl').textContent=incP==='month'?MONTHS[new Date().getMonth()]+' '+y:incP==='year'?'שנת '+y:'כל התקופות';
   document.getElementById('incTotal').textContent=money(tot);
-  document.getElementById('incMonth').textContent='החודש הנוכחי · '+money(mt);
+  document.getElementById('incMonth').textContent=cnt===1?'פגישה אחת':cnt+' פגישות';
   document.getElementById('incExtra').textContent=moneyExtra(tot,net,hasVat,debt);
+  const mon=lastMonths(6),mx=Math.max(...mon.map(x=>x.sum),1);
+  document.getElementById('incBars').innerHTML=`<div class="ibars" role="img" aria-label="הכנסות לפי חודש: ${mon.map(x=>MONTHS[x.m]+' '+money(x.sum)).join(', ')}">
+    ${mon.map((x,i)=>{const c=i===mon.length-1?'cur':'';return `<div><i class="${c}" style="height:${Math.max(4,Math.round(x.sum/mx*72))}px"></i><span class="${c}">${MONTHS[x.m].slice(0,3)}׳</span></div>`}).join('')}</div>`;
+
+  const pk=['ביט','מזומן','פייבוקס','אחר',''].filter(m=>byPay[m]);
+  document.getElementById('incPay').innerHTML=tot?`<div class="panel">
+      <h2 class="sec-t" style="font-size:16px">לפי אמצעי תשלום</h2>
+      <div class="paybar">${pk.map(m=>`<div style="width:${(byPay[m]/tot*100).toFixed(1)}%;background:${PAY_COL[m]}"></div>`).join('')}</div>
+      <div class="paylg">${pk.map(m=>`<span><i style="background:${PAY_COL[m]}"></i>${m||'לא צוין'}<b>${money(byPay[m])}</b></span>`).join('')}</div>
+    </div>`:'';
+  document.getElementById('incUnpaid').innerHTML=unpaidSection();
 
   const mk=Object.keys(byM).sort().reverse(),maxM=Math.max(...Object.values(byM),1);
   document.getElementById('incByMonth').innerHTML=mk.length===0
@@ -1029,7 +1106,7 @@ function renderIncome(){
   document.getElementById('incByPt').innerHTML=sp.length===0
     ?`<div class="empty"><div class="empty-ic">${ic('user')}</div><div class="empty-t">אין מטופלים עדיין</div></div>`
     :sp.map(p=>`<div class="irow" onclick="pick('${p.id}')" style="cursor:pointer">
-        <div class="av av-xs" style="background:${avColor(p.id)}">${inits(p.name)}</div>
+        <div class="av av-xs" style="${avSt(p.id)}">${inits(p.name)}</div>
         <div style="min-width:90px"><div class="irow-n">${esc(p.name)}</div>
           <div class="irow-s">החודש · ${money(p.month)}</div></div>
         <div class="ibar-w"><div class="ibar" style="width:${(p.total/maxP*100).toFixed(0)}%"></div></div>
@@ -1085,12 +1162,12 @@ function genReport(){
     const inc=ses.reduce((s,x)=>s+amt(x),0);gs+=ses.length;gt+=inc;
     ses.forEach(x=>{gnet+=netAmt(x);if(x.with_receipt)hasVat=true;if(isUnpaid(x))gdebt+=amt(x)});
     html+=`<div class="rpt-card">
-      <div class="rpt-h"><div class="av av-s" style="background:${avColor(p.id)}">${inits(p.name)}</div>
+      <div class="rpt-h"><div class="av av-s" style="${avSt(p.id)}">${inits(p.name)}</div>
         <div class="rpt-n">${esc(p.name)}<div style="font-size:12.5px;color:var(--ink-3);font-weight:500">${ses.length} פגישות</div></div>
         <div class="rpt-v">${money(inc)}</div></div>
       <div class="rpt-ses">${ses.map(s=>`<div class="rpt-s">
         <div class="rpt-s-top"><span class="rpt-s-d">${fmtDs(s.date)}</span><span class="rpt-s-a">${money(amt(s))}</span></div>
-        ${s.payment_method||s.with_receipt?`<div style="font-size:11px;color:var(--ink-2);margin-top:4px"><span>${s.payment_method?'💳 '+esc(s.payment_method)+' · ':''}</span><span>${s.with_receipt?'✓ עם קבלה':'בלי קבלה'}</span></div>`:''}
+        ${s.payment_method||s.with_receipt?`<div style="font-size:11px;color:var(--ink-2);margin-top:4px"><span>${s.payment_method?esc(s.payment_method)+' · ':''}</span><span>${s.with_receipt?'✓ עם קבלה':'בלי קבלה'}</span></div>`:''}
         ${s.with_receipt?`<div style="font-size:11px;color:var(--ink-2);margin-top:2px">לפני מע״מ ${money(netAmt(s))} · מע״מ ${money(vatAmt(s))}</div>`:''}
         ${isUnpaid(s)?`<div style="margin-top:6px"><span class="badge-unpaid">טרם שולם</span></div>`:''}
         ${s.topics?`<div class="rpt-s-t">${esc(s.topics)}</div>`:''}</div>`).join('')}</div></div>`;
@@ -1162,6 +1239,8 @@ document.getElementById('frmMetric').addEventListener('submit',e=>{
 let tPaidVal=true;
 function setPaid(v){tPaidVal=v;tPaidY.classList.toggle('on',v);tPaidN.classList.toggle('on',!v)}
 function setAmt(v){tAmount.value=v;syncPreset()}
+function setPm(v){tPayment.value=tPayment.value===v?'':v;syncPm()}
+function syncPm(){document.querySelectorAll('#tPaySeg button').forEach(b=>b.classList.toggle('on',b.dataset.pm===tPayment.value))}
 function syncPreset(){
   document.querySelectorAll('.preset[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===String(tAmount.value)));
   updateVatBox();
@@ -1170,7 +1249,7 @@ function updateVatBox(){
   const box=document.getElementById('vatBox');
   if(!tReceipt.checked){box.classList.add('hidden');return}
   const a=parseFloat(tAmount.value)||0,n=Math.round(a/(1+VAT));
-  box.innerHTML=`<span>לפני מע״מ <b>${money(n)}</b></span><span>מע״מ 18% <b>${money(a-n)}</b></span><span>סה״כ <b>${money(a)}</b></span>`;
+  box.innerHTML=`<span>לפני מע״מ <b>${money(n)}</b></span><span>מע״מ 18% <b>${money(a-n)}</b></span>`;
   box.classList.remove('hidden');
 }
 function openTreatmentModal(id){
@@ -1178,16 +1257,17 @@ function openTreatmentModal(id){
   if(id){
     const t=(patients[currentId].treatments||[]).find(x=>x.id===id);if(!t)return;
     editTreatId=id;
-    document.getElementById('mdTreatTitle').textContent='עריכת כרטיסייה';
+    document.getElementById('mdTreatTitle').textContent='עריכת פגישה';
     tDate.value=t.date||'';tAmount.value=amt(t);tHomework.value=t.homework||'';tTopics.value=t.topics||'';tPayment.value=t.payment_method||'';tReceipt.checked=t.with_receipt||false;
     setPaid(!isUnpaid(t));
   }else{
     editTreatId=null;
-    document.getElementById('mdTreatTitle').textContent='כרטיסיית טיפול חדשה';
+    document.getElementById('mdTreatTitle').textContent='פגישה חדשה';
     tDate.value=new Date().toLocaleDateString('sv');tAmount.value=300;tHomework.value='';tTopics.value='';tPayment.value='';tReceipt.checked=false;
     setPaid(true);
   }
-  syncPreset();
+  syncPreset();syncPm();
+  document.getElementById('mdTreatSub').textContent=patients[currentId].name||'';
   document.getElementById('mdTreat').classList.add('show');
 }
 document.getElementById('frmTreat').addEventListener('submit',e=>{
@@ -1198,7 +1278,7 @@ document.getElementById('frmTreat').addEventListener('submit',e=>{
   else{d.id=genId();p.treatments.push(d)}
   p.treatments.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
   save();renderPatient();renderSidebar();closeM('mdTreat');
-  toast(editTreatId?'הכרטיסייה עודכנה ✓':'הכרטיסייה נשמרה ✓');
+  toast(editTreatId?'הפגישה עודכנה ✓':'הפגישה נשמרה ✓');
 });
 function markPaid(pid,tid){
   const t=((patients[pid]||{}).treatments||[]).find(x=>x.id===tid);if(!t)return;
@@ -1222,8 +1302,8 @@ function askDelPatient(){
   });
 }
 function askDelTreat(id){
-  confirmAsk('למחוק את הכרטיסייה?','',()=>{
-    withUndo('הכרטיסייה נמחקה',()=>{const p=patients[currentId];p.treatments=(p.treatments||[]).filter(t=>t.id!==id)});
+  confirmAsk('למחוק את הפגישה?','',()=>{
+    withUndo('הפגישה נמחקה',()=>{const p=patients[currentId];p.treatments=(p.treatments||[]).filter(t=>t.id!==id)});
   });
 }
 function askDelMetric(i){
@@ -1298,17 +1378,17 @@ function readRestore(inp){
   function draw(size){
     const c=document.createElement('canvas');c.width=c.height=size;
     const x=c.getContext('2d'),s=size/100;
-    x.fillStyle='#3E2A20';
+    x.fillStyle='#4F6B55';
     const r=26*s;
     x.beginPath();x.moveTo(r,0);x.lineTo(size-r,0);x.quadraticCurveTo(size,0,size,r);
     x.lineTo(size,size-r);x.quadraticCurveTo(size,size,size-r,size);
     x.lineTo(r,size);x.quadraticCurveTo(0,size,0,size-r);
     x.lineTo(0,r);x.quadraticCurveTo(0,0,r,0);x.closePath();x.fill();
-    x.strokeStyle='#E0A867';x.lineWidth=4.4*s;x.lineCap='round';x.lineJoin='round';
+    x.strokeStyle='#F2EFE8';x.lineWidth=4.4*s;x.lineCap='round';x.lineJoin='round';
     x.beginPath();x.arc(50*s,42*s,21*s,0,Math.PI*2);x.stroke();
     x.beginPath();x.moveTo(50*s,63*s);x.lineTo(50*s,78*s);x.stroke();
     x.beginPath();x.moveTo(42*s,78*s);x.lineTo(58*s,78*s);x.stroke();
-    x.strokeStyle='#C0885A';x.lineWidth=3.6*s;
+    x.strokeStyle='#C6DDCA';x.lineWidth=3.6*s;
     x.beginPath();x.moveTo(50*s,53*s);x.lineTo(50*s,31*s);x.stroke();
     x.beginPath();x.moveTo(50*s,45*s);x.lineTo(60*s,38*s);x.stroke();
     x.beginPath();x.moveTo(50*s,45*s);x.lineTo(40*s,38*s);x.stroke();
@@ -1319,7 +1399,7 @@ function readRestore(inp){
     const at=document.createElement('link');at.rel='apple-touch-icon';at.href=i180;document.head.appendChild(at);
     const fv=document.createElement('link');fv.rel='icon';fv.type='image/png';fv.href=i192;document.head.appendChild(fv);
     const mf={name:'קליניקה — מעקב מטופלים',short_name:'קליניקה',start_url:'.',display:'standalone',
-      background_color:'#F8F3ED',theme_color:'#B15C3C',dir:'rtl',lang:'he',
+      background_color:'#F2EFE8',theme_color:'#F2EFE8',dir:'rtl',lang:'he',
       icons:[{src:i192,sizes:'192x192',type:'image/png'},{src:i512,sizes:'512x512',type:'image/png',purpose:'any maskable'}]};
     const b=new Blob([JSON.stringify(mf)],{type:'application/manifest+json'});
     const ml=document.createElement('link');ml.rel='manifest';ml.href=URL.createObjectURL(b);document.head.appendChild(ml);
